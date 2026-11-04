@@ -7,7 +7,7 @@ from skopt import BayesSearchCV
 from skopt.space import Real, Integer
 import json
 
-seed = 66
+seed = 137
 
 # 1. 加载数据
 df = pd.read_excel(r"E:\dm\R1_data\data_featured_去冗余.xlsx")
@@ -36,8 +36,8 @@ X_test = X_test.to_numpy(dtype=np.float32)
 
 # 4. 贝叶斯调参（只在训练集上）
 search_space = {
-    'n_estimators': Integer(200, 900),
-    'max_depth': Integer(2, 5),
+    'n_estimators': Integer(300, 1800),
+    'max_depth': Integer(2, 8),
     'learning_rate': Real(0.02, 0.12, prior='log-uniform'),
     'subsample': Real(0.6, 0.9),
     'colsample_bytree': Real(0.6, 0.9),
@@ -174,7 +174,7 @@ def save_results_with_metrics_and_params(y_train_true, y_train_pred, y_test_true
 
 
 # 保存所有结果
-output_path = r"E:\dm\result\R1_xgb-去冗余.xlsx"
+output_path = r"E:\dm\result\R1_xgb-去冗余_seed137.xlsx"
 predictions_df, metrics_df, params_df, performance_df = save_results_with_metrics_and_params(
     y_train, y_train_pred, y_test, y_test_pred,
     train_r2, test_r2, train_rmse, test_rmse, train_mae, test_mae,
@@ -182,6 +182,6 @@ predictions_df, metrics_df, params_df, performance_df = save_results_with_metric
 )
 
 # 7. 可选：保存模型
-final_model.save_model(r'E:\dm\result\R1_xgb_model.json')
-with open(r'E:\dm\result\R1_feature_cols.json', 'w', encoding='utf-8') as f:
+final_model.save_model(r'E:\dm\result\R1_xgb_model_seed137.json')
+with open(r'E:\dm\result\R1_feature_cols_seed137.json', 'w', encoding='utf-8') as f:
     json.dump(feature_cols, f, ensure_ascii=False, indent=2)

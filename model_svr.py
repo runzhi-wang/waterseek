@@ -19,7 +19,7 @@ from skopt.space import Real
 # 1. 基础设置
 # ============================================================
 
-seed = 66
+seed = 137
 
 input_path = r"E:\dm\R1_data\data_featured_去冗余_knn插补.xlsx"
 output_path = r"E:\dm\result\svr.xlsx"
@@ -198,12 +198,12 @@ search_space = {
     ),
 
     'svr__epsilon': Real(
-        0.01, 1.0,
+        0.001, 0.5,
         prior='log-uniform'
     ),
 
     'svr__gamma': Real(
-        0.0001, 1.0,
+        0.001, 1.0,
         prior='log-uniform'
     )
 }

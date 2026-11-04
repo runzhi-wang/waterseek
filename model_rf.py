@@ -9,7 +9,7 @@ from skopt import BayesSearchCV
 from skopt.space import Integer, Real
 
 # 1. 基础设置
-seed = 66
+seed = 137
 input_path = r"E:\dm\R1_data\data_featured_去冗余_knn插补.xlsx"
 output_path = r"E:\dm\result\rf.xlsx"
 
@@ -20,7 +20,7 @@ df = pd.read_excel(input_path)
 target = 'rate_constant(/min)'
 df = df.dropna(subset=[target])
 
-X = df.drop(columns=[target, 'source', 'group', 'processing time (s)'], errors='ignore')
+X = df.drop(columns=[target, 'source', 'group', 'processing time (s)', 'cathode_area(cm2)'], errors='ignore')
 y = df[target]
 
 # 数据检查
@@ -39,16 +39,16 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # 4. 贝叶斯超参数优化
 search_space = {
-    'n_estimators': Integer(100, 2000),
-    'max_depth': Integer(5, 25),
-    'min_samples_split': Integer(2, 15),
-    'min_samples_leaf': Integer(1, 10),
+    'n_estimators': Integer(200, 1200),
+    'max_depth': Integer(5, 20),
+    'min_samples_split': Integer(2, 12),
+    'min_samples_leaf': Integer(1, 6),
     'max_features': Real(0.4, 1.0)
 }
 
 model = RandomForestRegressor(
     random_state=seed,
-    n_jobs=-1,
+    n_jobs=1,
     bootstrap=True
 )
 
@@ -59,9 +59,9 @@ bayes_search = BayesSearchCV(
     cv=5,
     scoring='r2',
     random_state=seed,
-    n_jobs=8,
-    n_points=4,
-    verbose=0,
+    n_jobs=6,
+    n_points=3,
+    verbose=2,
     refit=True,
     error_score='raise'
 )
